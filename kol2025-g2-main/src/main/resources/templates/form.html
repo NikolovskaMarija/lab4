@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ski Slope Form</title>
+</head>
+<body>
+<!-- The form should submit to SkiSlopeController.create or SkiSlopeController.update,
+     depending on whether we are creating or editing a ski slope -->
+<form th:action="${skiSlope} != null ? @{/ski-slopes/{id}(id=${skiSlope.id})} : @{/ski-slopes}" method="post">
+    <div>
+        <label for="name">Slope Name</label>
+        <input type="text"
+               id="name"
+               name="name"
+               th:value="${skiSlope != null} ? ${skiSlope.name} : ''"
+               required>
+    </div>
+
+    <div>
+        <label for="length">Slope Length (in meters)</label>
+        <input type="number"
+               id="length"
+               name="length"
+               th:value="${skiSlope != null} ? ${skiSlope.length} : ''"
+               required>
+    </div>
+
+    <div>
+        <label for="difficulty">Slope Difficulty</label><br/>
+        <select id="difficulty" name="difficulty" size="5" required>
+            <!-- For each SlopeDifficulty you should have one <option> like below  -->
+            <option th:each="d : ${difficulties}"
+                    th:value="${d}"
+                    th:text="${d}"
+                    th:selected="${skiSlope != null} ? ${d} == ${skiSlope.difficulty} : false">[slopeDifficulty]</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="skiResort">Ski Resort</label><br/>
+        <select id="skiResort" name="skiResort" required size="5">
+            <!-- For each ski resort you should have one <option> like below  -->
+            <option th:each="resort : ${skiResorts}"
+                    th:value="${resort.id}"
+                    th:text="${resort.name}"
+                    th:selected="${skiSlope != null} ? ${resort.id} == ${skiSlope.skiResort.id} : false">[skiResort.name]</option>
+        </select>
+    </div>
+
+    <button id="submit" type="submit">Submit</button>
+    <a id="back" href="/ski-slopes" type="button" class="btn btn-primary">Back to Ski Slopes</a>
+</form>
+
+<div>
+    <ul id="nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/login">Login</a></li>
+        <li><a href="/logout">Logout</a></li>
+    </ul>
+</div>
+</body>
+</html>
